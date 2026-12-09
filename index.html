@@ -147,7 +147,7 @@ if(profile?.data){const p=profile.data;
 document.getElementById('hero-name').innerHTML=esc(p.name_ar||'أحمد حمادة الطحاوي').replace('الطحاوي','<br><span>الطحاوي</span>');
 document.getElementById('hero-name-en').textContent=p.name_en||'Ahmed Hamada Altahawey';
 document.getElementById('hero-bio').textContent=p.bio||'';
-const av=document.getElementById('hero-avatar');if(p.avatar){av.src=p.avatar;av.style.display='block';document.getElementById('avatar-fallback').style.display='none'}
+const av=document.getElementById('hero-avatar');if(p.avatar && p.avatar!=='assets/profile.png'){av.src=p.avatar;av.style.display='block';document.getElementById('avatar-fallback').style.display='none'}
 document.querySelector('.eyebrow').innerHTML='<span class="dot"></span> '+esc(p.role||'طالب ومطور ويب طموح');
 }
 if(projects?.length)document.getElementById('projects-grid').innerHTML=projects.map(p=>'<article class="card project"><div class="project-icon">'+esc(p.icon)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="project-tags">'+(p.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">زيارة المشروع ↗</a></article>').join('');
