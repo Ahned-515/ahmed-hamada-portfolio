@@ -265,6 +265,20 @@ if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>Ø§Ù
 @media(prefers-reduced-motion:reduce){#avatar-open #hero-avatar{animation:none!important;transform:scale(1.12)!important}}
 </style>
 
+<style id="profile-photo-zoom-final">
+#avatar-open #hero-avatar{
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:center 42%!important;
+  animation:profile-photo-zoom-spin 24s linear infinite!important;
+}
+@keyframes profile-photo-zoom-spin{
+  from{transform:scale(1.8) rotate(0deg)}
+  to{transform:scale(1.8) rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #avatar-open #hero-avatar{animation:none!important;transform:scale(1.25)!important}
+}
+</style>
 </body>
 </html>
 <style>
