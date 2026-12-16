@@ -129,8 +129,9 @@ footer{border-color:#344155!important;color:#b7b3aa!important}
 <p class="lead" id="hero-bio">أهلاً بك في موقعي الشخصي! أنا طالب ومطور مواقع ويب، أحب تحويل الأفكار إلى تجارب رقمية عملية، وأسعى باستمرار لتعلم تقنيات جديدة وبناء مشاريع مفيدة.</p>
 <div class="actions"><a class="btn primary" href="#projects">استكشف مشاريعي <span>↗</span></a><a class="btn ghost" href="#contact">تواصل معي</a></div><div class="hero-stats"><div class="hero-stat"><b>3+</b> مشاريع ويب</div><div class="hero-stat"><b>2</b> شهادات TOFAS</div><div class="hero-stat"><b>7</b> تقنيات أتعلمها</div></div>
 </div>
-<div class="visual" aria-label="شعار أحمد الطحاوي"><div class="orbit"></div><div class="avatar"><img id="hero-avatar" src="assets/profile.png" alt="الصورة الشخصية" onerror="this.style.display='none'"><span id="avatar-fallback">AH</span></div><div class="float-card one">💻 <b>WEB DEVELOPER</b></div><div class="float-card two">✦ أتعلم · أبني · أطور</div></div>
+<div class="visual" aria-label="شعار أحمد الطحاوي"><div class="orbit"></div><button class="avatar" id="avatar-open" type="button" aria-label="فتح الصورة الشخصية بحجم كامل"><img id="hero-avatar" src="assets/profile.png" alt="الصورة الشخصية" onerror="this.style.display='none'"><span id="avatar-fallback">AH</span></button><div class="float-card one">💻 <b>WEB DEVELOPER</b></div><div class="float-card two">✦ أتعلم · أبني · أطور</div></div>
 </section>
+<div class="photo-viewer" id="photo-viewer" aria-hidden="true"><button class="photo-close" id="photo-close" type="button" aria-label="إغلاق الصورة">×</button><img id="photo-viewer-image" alt="الصورة الشخصية بحجم كامل"></div>
 <section class="section" id="about"><div class="container">
 <div class="section-head"><div class="kicker">ABOUT ME</div><h2>نبذة عني</h2><p>شغف بالتقنية، وطموح لصناعة شيء مميز.</p></div>
 <div class="about-grid">
@@ -168,6 +169,10 @@ footer{border-color:#344155!important;color:#b7b3aa!important}
 <a class="to-top" id="top" href="#home" aria-label="العودة للأعلى">↑</a>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+const avatarOpen=document.getElementById('avatar-open'),photoViewer=document.getElementById('photo-viewer'),photoViewerImage=document.getElementById('photo-viewer-image'),photoClose=document.getElementById('photo-close');
+function openProfilePhoto(){const source=document.getElementById('hero-avatar').src;if(source){photoViewerImage.src=source;photoViewer.classList.add('open');photoViewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}}
+function closeProfilePhoto(){photoViewer.classList.remove('open');photoViewer.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+avatarOpen.addEventListener('click',openProfilePhoto);photoClose.addEventListener('click',closeProfilePhoto);photoViewer.addEventListener('click',e=>{if(e.target===photoViewer)closeProfilePhoto()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfilePhoto()});
 menu.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -237,5 +242,13 @@ body{background:radial-gradient(ellipse at 80% 0%,#b88b3e20,transparent 35%),rad
 .bar i{animation:none!important}
 .section{content-visibility:auto;contain-intrinsic-size:auto 650px}
 @media(max-width:800px){.navlinks{background:#121d30!important;border-color:#46536a!important}.float-card{background:#17243a!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.avatar{appearance:none;padding:0;border:1px solid #d6ad5c77;cursor:zoom-in;animation:avatar-cycle 8s ease-in-out infinite!important;overflow:hidden}
+.avatar img{animation:photo-cycle 8s ease-in-out infinite;}
+@keyframes avatar-cycle{0%,82%,100%{transform:rotate(-4deg) scale(1)}90%{transform:rotate(-2deg) scale(1.035)}}
+@keyframes photo-cycle{0%,82%,100%{filter:brightness(1);transform:scale(1)}90%{filter:brightness(1.08);transform:scale(1.035)}}
+.photo-viewer{position:fixed;inset:0;z-index:1000;background:rgba(3,7,15,.92);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;backdrop-filter:blur(10px)}
+.photo-viewer.open{opacity:1;visibility:visible}
+.photo-viewer img{max-width:min(92vw,720px);max-height:88vh;object-fit:contain;border-radius:18px;box-shadow:0 20px 80px #0009}
+.photo-close{position:absolute;top:18px;left:20px;width:44px;height:44px;border:1px solid #d6ad5c77;border-radius:50%;background:#17243a;color:#f5f1e8;font-size:30px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.avatar,.avatar img{animation:none!important}.photo-viewer{transition:none}}
 </style>
