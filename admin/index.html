@@ -15,6 +15,20 @@ body{background:#f5f6f8!important;color:#20242b!important}
 .tab.active{background:#e9edf1!important;color:#334b63!important;border-color:#cbd5df!important}
 .stat b{color:#526579!important}.status{color:#387a60!important}
 .preview{border-color:#e1e5ea!important}
+</style><style id="navy-gold-admin-theme">
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#344155;--text:#f5f1e8;--muted:#b7b3aa;--cyan:#d6ad5c;--blue:#b88b3e;--red:#e47b7b;--green:#9bc6a6}
+body{background:radial-gradient(ellipse at 80% 0%,#b88b3e20,transparent 35%),#0b1220!important;color:#f5f1e8!important}
+.panel,.item,.stat{background:#121d30!important;border-color:#344155!important;box-shadow:0 8px 28px #0003!important}
+.brand span{color:#e8c77f!important}.muted{color:#b7b3aa!important}
+.field label{color:#d7cfbf!important}
+.field input,.field textarea,.field select{background:#0d1728!important;border-color:#46536a!important;color:#f5f1e8!important}
+.field input:focus,.field textarea:focus{border-color:#d6ad5c!important}
+.btn{background:linear-gradient(110deg,#e8cc8b,#b88b3e)!important;color:#172033!important}
+.btn.secondary,.tab{background:#1b2940!important;color:#f5f1e8!important;border-color:#46536a!important}
+.btn.danger{background:#49252d!important;color:#ffc0c5!important;border-color:#81404a!important}
+.tab.active{background:#d6ad5c22!important;color:#f0d79e!important;border-color:#d6ad5c88!important}
+.stat b{color:#e8c77f!important}.status{color:#a8d5b1!important}
+.preview{border-color:#46536a!important}
 </style></head><body><main class="wrap">
 <div id="loginBox" class="panel login"><div class="brand">AH <span>ADMIN</span></div><h1 class="title">لوحة إدارة الموقع</h1><p class="muted">سجّل الدخول لإدارة محتوى موقعك بأمان.</p><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" value="ahmed.hamada.telep@gmail.com" readonly></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password"></div><div class="row"><button class="btn" id="loginBtn">دخول آمن</button><button class="btn secondary" type="button" id="togglePassword">إظهار كلمة المرور</button><button class="btn secondary" type="button" id="forgotBtn">نسيت كلمة المرور؟</button></div><p class="muted" style="font-size:12px">الدخول مخصص لحساب المشرف المعتمد فقط.</p><p id="loginMsg" class="status"></p></div>
 <div id="recoveryBox" class="panel login hidden"><div class="brand">AH <span>SECURITY</span></div><h2 class="title">تعيين كلمة مرور جديدة</h2><p class="muted">اكتب كلمة مرور قوية لا تقل عن 8 أحرف.</p><div class="field"><label>كلمة المرور الجديدة</label><input id="recoveryPass" type="password" autocomplete="new-password"></div><div class="field"><label>تأكيد كلمة المرور</label><input id="recoveryConfirm" type="password" autocomplete="new-password"></div><div class="row"><button class="btn" id="saveRecovery">حفظ كلمة المرور</button><button class="btn secondary" id="cancelRecovery">رجوع</button></div><p id="recoveryMsg" class="status"></p></div>
