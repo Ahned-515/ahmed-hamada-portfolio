@@ -28,7 +28,7 @@ body{background:#f5f6f8!important;color:#20242b!important}
 <section id="security" class="panel tabpage hidden"><h2>كلمة المرور</h2><p class="muted">غيّر كلمة مرور حساب الإدارة بعد تسجيل الدخول. لن نعرض كلمة المرور الحالية أو نخزنها في الموقع.</p><div class="grid"><div class="field"><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password"></div><div class="field"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password"></div></div><button class="btn" id="changePassword">تحديث كلمة المرور</button><p id="passwordMsg" class="status"></p></section>
 <p class="muted" style="text-align:center;font-size:12px">التغييرات تُحفظ في قاعدة البيانات وتظهر للزوار وفق إعدادات النشر.</p></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0"></script><script>
-const SUPABASE_URL='https://haiymickopazyqblxgqd.supabase.co',SUPABASE_KEY='sb_publishable_9VwLjoY7PYfywRqrPas6KQ_M8Oh-9qc',ADMIN_EMAIL='ahmed.hamada.telep@gmail.com';
+const SUPABASE_URL='https://ssxsyygmvteokbpazqut.supabase.co',SUPABASE_KEY='sb_publishable_u1XBcI8oRxvmrj4ds_3Xvw_LNB4YpYj',ADMIN_EMAIL='ahmed.hamada.telep@gmail.com';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),msg=(id,t)=>$(id).textContent=t;
 async function isAdmin(){const {data:{user}}=await sb.auth.getUser();return !!user&&user.email===ADMIN_EMAIL}
