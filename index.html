@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f6f8">
-<meta name="description" content="الموقع الرسمي لأحمد حمادة الطحاوي - طالب ومطور ويب مهتم ببناء المواقع والمنصات التعليمية والتقنية."><meta name="keywords" content="أحمد حمادة الطحاوي, مطور ويب, HTML, CSS, JavaScript, Supabase, Cloudflare"><meta property="og:title" content="أحمد حمادة الطحاوي | مطور ويب"><meta property="og:description" content="تعرف على مشاريعي ومهاراتي ورحلتي في تطوير الويب."><meta property="og:type" content="website"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="الموقع الرسمي لأحمد حمادة الطحاوي - طالب ومطور ويب مهتم ببناء المواقع والمنصات التعليمية والتقنية."><meta name="keywords" content="أحمد حمادة الطحاوي, مطور ويب, HTML, CSS, JavaScript, Supabase, Cloudflare"><meta property="og:title" content="أحمد حمادة الطحاوي | مطور ويب"><meta property="og:description" content="تعرف على مشاريعي ومهاراتي ورحلتي في تطوير الويب."><meta property="og:type" content="website"><meta name="color-scheme" content="dark">
 <title>أحمد حمادة الطحاوي | مطور ويب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,10 +217,18 @@ if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>ا�
 </script></body>
 </html>
 <style>
-/* Keep scrolling and rendering smooth on mobile devices */
-html{scroll-behavior:smooth}
-body{background:var(--bg)}
-.nav{backdrop-filter:none;background:#080d1b}
+/* Final royal navy and gold theme */
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18253a;--text:#f5f1e8;--muted:#b7b3aa;--cyan:#d6ad5c;--blue:#b88b3e;--purple:#e8cc8b;--line:#344155;--gold:#e3bd70}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 80% 0%,#b88b3e20,transparent 35%),radial-gradient(ellipse at 5% 35%,#243a5b55,transparent 32%),var(--bg)!important;color:var(--text)!important;overflow-x:hidden}
+.nav{background:rgba(11,18,32,.96)!important;border-color:#344155!important;backdrop-filter:none}
+.navlinks a.active,.navlinks a:hover,.kicker,.project a{color:#e8c77f!important}
+.brand-mark,.btn.primary{background:linear-gradient(110deg,#e8cc8b,#b88b3e)!important;color:#172033!important}
+.eyebrow{color:#e8c77f!important;background:#d6ad5c18!important;border-color:#d6ad5c55!important}
+.hero h1 span{background:linear-gradient(90deg,#f0d79e,#c39445,#f5e4b9)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.card,.skill{background:linear-gradient(145deg,#17243a,#111c2e)!important;border-color:#344155!important}
+.bar i{background:linear-gradient(90deg,#b88b3e,#f0d79e)!important}
+.contact-box{background:linear-gradient(130deg,#17243a,#202b3d 60%,#3a3022)!important;border-color:#d6ad5c55!important}
 .avatar,.orbit,.float-card{animation:none!important}
 .float-card{backdrop-filter:none}
 .reveal{opacity:1!important;transform:none!important;transition:none!important}
@@ -228,12 +236,6 @@ body{background:var(--bg)}
 .project:hover,.skill:hover,.socials a:hover,.btn:hover{transform:none!important;box-shadow:none}
 .bar i{animation:none!important}
 .section{content-visibility:auto;contain-intrinsic-size:auto 650px}
-@media(max-width:800px){
- body{background:var(--bg)}
- .nav{backdrop-filter:none}
- .orbit{box-shadow:none}
- .avatar{box-shadow:0 10px 28px #0003}
- .float-card{box-shadow:none}
-}
+@media(max-width:800px){.navlinks{background:#121d30!important;border-color:#46536a!important}.float-card{background:#17243a!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
