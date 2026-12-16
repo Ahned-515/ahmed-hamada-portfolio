@@ -53,6 +53,27 @@ body{overflow-x:hidden}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 @media(max-width:800px){.timeline{grid-template-columns:1fr}.hero-stats{justify-content:center}.nav{height:68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Square animated profile frame */
+.avatar{
+  width:190px!important;height:190px!important;aspect-ratio:1/1!important;
+  border:3px solid #e3bd70!important;border-radius:22px!important;
+  overflow:hidden!important;display:grid!important;place-items:center!important;
+  background:#121d30!important;box-shadow:0 0 0 5px #d6ad5c22,0 14px 38px #0008!important;
+  animation:frame-float 5s ease-in-out infinite!important;
+}
+.avatar img{
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:center 42%!important;
+  border-radius:0!important;display:block!important;
+  animation:photo-rock 6s ease-in-out infinite!important;
+  transform-origin:center center;
+}
+@keyframes frame-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes photo-rock{0%,100%{transform:scale(1.04) rotate(-1.5deg);filter:brightness(1)}50%{transform:scale(1.09) rotate(1.5deg);filter:brightness(1.08)}}
+@media(max-width:600px){.avatar{width:160px!important;height:160px!important;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.avatar,.avatar img{animation:none!important;transform:none!important}}
+
 </style>
 <style id="light-neutral-theme">
 :root{color-scheme:light;--bg:#f5f6f8;--panel:#ffffff;--panel2:#eef0f3;--text:#20242b;--muted:#68717d;--cyan:#526579;--blue:#64748b;--purple:#8793a3;--line:#e1e5ea;--gold:#8b929b}
