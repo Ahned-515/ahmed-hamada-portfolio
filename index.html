@@ -240,7 +240,32 @@ if(skills?.length)document.getElementById('skills-grid').innerHTML=skills.map(s=
 if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>الشهادات والإنجازات</h3><p>شهادات وخطوات في رحلة التعلم والتطوير.</p><div class="badges">'+certs.map(x=>'<span class="badge">'+esc(x.title)+'</span>').join('')+'</div>';
 }catch(e){console.warn('Portfolio content could not be refreshed',e)}
 })();
-</script></body>
+</script>
+<style id="profile-photo-fill-rotate">
+/* Fill the square completely and rotate the photo inside its frame */
+#avatar-open{
+  width:190px!important;height:190px!important;min-width:190px!important;
+  min-height:190px!important;padding:0!important;overflow:hidden!important;
+  border:3px solid #e3bd70!important;border-radius:20px!important;
+  display:block!important;position:relative!important;
+}
+#avatar-open #hero-avatar{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;object-position:center 42%!important;
+  border-radius:0!important;transform-origin:center center!important;
+  animation:profile-full-spin 22s linear infinite!important;
+}
+@keyframes profile-full-spin{
+  from{transform:scale(1.42) rotate(0deg)}
+  to{transform:scale(1.42) rotate(360deg)}
+}
+@media(max-width:600px){
+  #avatar-open{width:160px!important;height:160px!important;min-width:160px!important;min-height:160px!important}
+}
+@media(prefers-reduced-motion:reduce){#avatar-open #hero-avatar{animation:none!important;transform:scale(1.12)!important}}
+</style>
+
+</body>
 </html>
 <style>
 /* Final royal navy and gold theme */
