@@ -255,8 +255,8 @@ if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>ا�
 const articlesGrid=document.getElementById('articles-grid');
 if(articles?.length){
 articlesGrid.innerHTML=articles.map(a=>{
-const image=/^https?:\\/\\//i.test(a.cover_image||'')?'<img class="article-cover" src="'+esc(a.cover_image)+'" alt="" loading="lazy">':'';
-const body=esc(a.content||'').replace(/\\r?\\n/g,'<br>');
+const image=/^https?:\/\//i.test(a.cover_image||'')?'<img class="article-cover" src="'+esc(a.cover_image)+'" alt="" loading="lazy">':'';
+const body=esc(a.content||'').replace(/\r?\n/g,'<br>');
 const date=a.published_at?new Date(a.published_at).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}):'';
 return '<article class="card article-card">'+image+'<div class="article-meta">✍️ مقال تقني'+(date?' · '+esc(date):'')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><details class="article-details"><summary>قراءة المقال</summary><div class="article-content">'+body+'</div></details></article>';
 }).join('');
