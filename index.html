@@ -134,11 +134,20 @@ footer{border-color:#344155!important;color:#b7b3aa!important}
 .to-top{background:#17243a!important;color:#f0d79e!important;border-color:#46536a!important}
 .progress-track{background:#263247!important}.progress-track span{background:linear-gradient(90deg,#b88b3e,#f0d79e)!important}
 @media(max-width:800px){.navlinks{background:#121d30!important;border-color:#46536a!important}.float-card{background:#17243a!important}}
+</style><style id="articles-section-style">
+.articles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.article-card{overflow:hidden}.article-cover{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.article-meta{color:var(--gold);font-size:12px;font-weight:800}.article-card h3{margin:7px 0}
+.article-card p{color:var(--muted);font-size:14px}.article-details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.article-details summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:13px}
+.article-content{color:var(--text);font-size:14px;line-height:2;margin-top:12px;overflow-wrap:anywhere}
+.article-empty{text-align:center;color:var(--muted)}
+@media(max-width:700px){.articles-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="progress-track" aria-hidden="true"><span id="reading-progress"></span></div><header class="container nav">
 <a class="brand" href="#home"><span class="brand-mark">AH</span><span>أحمد الطحاوي</span></a>
-<nav class="navlinks" id="navlinks"><a href="#about">نبذة عني</a><a href="#skills">المهارات</a><a href="#journey">رحلتي</a><a href="#projects">المشاريع</a><a href="#certificates">الشهادات</a><a href="#contact">تواصل معي</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#about">نبذة عني</a><a href="#skills">المهارات</a><a href="#journey">رحلتي</a><a href="#projects">المشاريع</a><a href="#articles">المقالات</a><a href="#certificates">الشهادات</a><a href="#contact">تواصل معي</a></nav>
 <button class="menu" id="menu" aria-label="فتح القائمة">☰</button>
 </header>
 <main>
@@ -177,6 +186,10 @@ footer{border-color:#344155!important;color:#b7b3aa!important}
 <article class="card project" style="--glow:#a78bfa"><div class="project-icon">⭐</div><h3>TechZONE</h3><p>مشروع تقني يهتم بالمحتوى الرقمي والبرمجة والتقنية، مع حضور على الويب.</p><div class="project-tags"><span>تقنية</span><span>محتوى رقمي</span><span>Web</span></div><a href="https://techzone-dkv.pages.dev/" target="_blank" rel="noopener">زيارة المشروع ↗</a></article>
 <article class="card project" style="--glow:#f6c96b"><div class="project-icon">👨‍👩‍👧‍👦</div><h3>أسرة عرب الطحاوية</h3><p>موقع عائلي يضم مساحة للمحتوى والصور والتواصل، مع واجهة عربية.</p><div class="project-tags"><span>موقع عائلي</span><span>معرض صور</span><span>Web</span></div><a href="https://techzoneb.pages.dev/" target="_blank" rel="noopener">زيارة المشروع ↗</a></article>
 </div></div></section>
+<section class="section" id="articles"><div class="container">
+<div class="section-head"><div class="kicker">TECH ARTICLES</div><h2>المقالات التقنية</h2><p>شروحات وتجارب وأفكار من رحلتي في عالم البرمجة والتقنية.</p></div>
+<div class="articles-grid" id="articles-grid"><div class="card article-empty">سيتم نشر المقالات قريبًا.</div></div>
+</div></section>
 <section class="section" id="certificates"><div class="container">
 <div class="section-head"><div class="kicker">CERTIFICATES</div><h2>الشهادات والإنجازات</h2><p>خطوات في رحلة التعلم والتطوير.</p></div>
 <div class="card" id="certificates-card"><h3>شهادات TOFAS في JavaScript</h3><p>حصلت على شهادتي المستوى الأول والثاني في البرمجة باستخدام JavaScript، وأواصل التعلم والاستعداد للمستوى الثالث.</p><div class="badges"><span class="badge">✓ TOFAS JavaScript · Level 1</span><span class="badge">✓ TOFAS JavaScript · Level 2</span><span class="badge">قيد الاستعداد · Level 3</span></div></div>
@@ -222,11 +235,12 @@ document.querySelectorAll('.section-head,.card,.skill,.timeline-item,.contact-bo
 const client=window.supabase.createClient('https://ssxsyygmvteokbpazqut.supabase.co','sb_publishable_u1XBcI8oRxvmrj4ds_3Xvw_LNB4YpYj');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{
-const [{data:profile},{data:projects},{data:skills},{data:certs}]=await Promise.all([
+const [{data:profile},{data:projects},{data:skills},{data:certs},{data:articles}]=await Promise.all([
 client.from('site_content').select('data').eq('id','profile').maybeSingle(),
 client.from('portfolio_projects').select('*').eq('is_visible',true).order('sort_order'),
 client.from('portfolio_skills').select('*').eq('is_visible',true).order('sort_order'),
-client.from('portfolio_certificates').select('*').eq('is_visible',true).order('sort_order')
+client.from('portfolio_certificates').select('*').eq('is_visible',true).order('sort_order'),
+client.from('portfolio_articles').select('id,title,slug,excerpt,content,cover_image,published_at,created_at').eq('status','published').order('published_at',{ascending:false}).order('created_at',{ascending:false})
 ]);
 if(profile?.data){const p=profile.data;
 document.getElementById('hero-name').innerHTML=esc(p.name_ar||'أحمد حمادة الطحاوي').replace('الطحاوي','<br><span>الطحاوي</span>');
@@ -238,6 +252,15 @@ document.querySelector('.eyebrow').innerHTML='<span class="dot"></span> '+esc(p.
 if(projects?.length)document.getElementById('projects-grid').innerHTML=projects.map(p=>'<article class="card project"><div class="project-icon">'+esc(p.icon)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="project-tags">'+(p.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">زيارة المشروع ↗</a></article>').join('');
 if(skills?.length)document.getElementById('skills-grid').innerHTML=skills.map(s=>'<div class="skill"><div class="skill-top"><h3>'+esc(s.name)+'</h3><span class="skill-icon">'+esc(s.icon)+'</span></div><small>'+esc(s.description)+'</small><div class="bar"><i style="--w:'+Math.max(0,Math.min(100,Number(s.level)||0))+'%"></i></div></div>').join('');
 if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>الشهادات والإنجازات</h3><p>شهادات وخطوات في رحلة التعلم والتطوير.</p><div class="badges">'+certs.map(x=>'<span class="badge">'+esc(x.title)+'</span>').join('')+'</div>';
+const articlesGrid=document.getElementById('articles-grid');
+if(articles?.length){
+articlesGrid.innerHTML=articles.map(a=>{
+const image=/^https?:\\/\\//i.test(a.cover_image||'')?'<img class="article-cover" src="'+esc(a.cover_image)+'" alt="" loading="lazy">':'';
+const body=esc(a.content||'').replace(/\\r?\\n/g,'<br>');
+const date=a.published_at?new Date(a.published_at).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}):'';
+return '<article class="card article-card">'+image+'<div class="article-meta">✍️ مقال تقني'+(date?' · '+esc(date):'')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><details class="article-details"><summary>قراءة المقال</summary><div class="article-content">'+body+'</div></details></article>';
+}).join('');
+}
 }catch(e){console.warn('Portfolio content could not be refreshed',e)}
 })();
 </script>
