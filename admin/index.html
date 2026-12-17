@@ -111,7 +111,7 @@ if(cover&&!/^https?:\/\//i.test(cover))return msg('articleMsg','رابط صور�
 const status=$('a_status').value,old=id?articlesData.find(x=>x.id===id):null;
 const row={title,slug,excerpt:$('a_excerpt').value.trim(),content,cover_image:cover,status,published_at:status==='published'?(old?.published_at||new Date().toISOString()):null,updated_at:new Date().toISOString()};
 const button=$('saveArticle');button.disabled=true;msg('articleMsg','جارٍ حفظ المقال...');
-try{const q=id?sb.from('portfolio_articles').update(row).eq('id',id):sb.from('portfolio_articles').insert(row);const {error}=await q;if(error)throw error;msg('articleMsg',status==='published'?'تم حفظ المقال ونشره.':'تم حفظ المقال كمسودة.');$('clearArticle').click();await loadArticles()}catch(error){msg('articleMsg','تعذر حفظ المقال: '+(error.message||'خطأ غير معروف'))}finally{button.disabled=false}
+try{const q=id?sb.from('portfolio_articles').update(row).eq('id',id):sb.from('portfolio_articles').insert(row);const {error}=await q;if(error)throw error;$('clearArticle').click();msg('articleMsg',status==='published'?'تم حفظ المقال ونشره.':'تم حفظ المقال كمسودة.');await loadArticles()}catch(error){msg('articleMsg','تعذر حفظ المقال: '+(error.message||'خطأ غير معروف'))}finally{button.disabled=false}
 };
 window.deleteItem=async(table,id,refresh)=>{if(!confirm('هل تريد حذف هذا العنصر؟'))return;const {error}=await sb.from(table).delete().eq('id',id);if(error)alert(error.message);else refresh()};
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
