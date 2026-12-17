@@ -312,3 +312,61 @@ body{background:radial-gradient(ellipse at 80% 0%,#b88b3e20,transparent 35%),rad
 .photo-close{position:absolute;top:18px;left:20px;width:44px;height:44px;border:1px solid #d6ad5c77;border-radius:50%;background:#17243a;color:#f5f1e8;font-size:30px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.avatar,.avatar img{animation:none!important}.photo-viewer{transition:none}}
 </style>
+
+
+<style id="large-circular-profile-final">
+/* Large circular profile frame with a proportional image */
+#avatar-open{
+  width:270px!important;
+  height:270px!important;
+  min-width:270px!important;
+  min-height:270px!important;
+  aspect-ratio:1/1!important;
+  padding:7px!important;
+  display:block!important;
+  overflow:hidden!important;
+  border:3px solid #e3bd70!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#263750,#17243a 60%,#493a25)!important;
+  box-shadow:0 0 0 7px #d6ad5c20,0 18px 55px #0008!important;
+  animation:large-circle-float 6s ease-in-out infinite!important;
+}
+#avatar-open #hero-avatar{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+  border:0!important;
+  border-radius:50%!important;
+  transform:none!important;
+  animation:none!important;
+}
+#avatar-open #avatar-fallback{
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+}
+@keyframes large-circle-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@media(max-width:800px){
+  #avatar-open{
+    width:230px!important;height:230px!important;
+    min-width:230px!important;min-height:230px!important;
+  }
+}
+@media(max-width:420px){
+  #avatar-open{
+    width:210px!important;height:210px!important;
+    min-width:210px!important;min-height:210px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #avatar-open{animation:none!important;transform:none!important}
+}
+</style>
