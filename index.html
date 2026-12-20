@@ -251,7 +251,7 @@ document.querySelector('.eyebrow').innerHTML='<span class="dot"></span> '+esc(p.
 }
 if(projects?.length)document.getElementById('projects-grid').innerHTML=projects.map(p=>'<article class="card project"><div class="project-icon">'+esc(p.icon)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="project-tags">'+(p.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">زيارة المشروع ↗</a></article>').join('');
 if(skills?.length)document.getElementById('skills-grid').innerHTML=skills.map(s=>'<div class="skill"><div class="skill-top"><h3>'+esc(s.name)+'</h3><span class="skill-icon">'+esc(s.icon)+'</span></div><small>'+esc(s.description)+'</small><div class="bar"><i style="--w:'+Math.max(0,Math.min(100,Number(s.level)||0))+'%"></i></div></div>').join('');
-if(certs?.length)document.getElementById('certificates-card').innerHTML='<h3>الشهادات والإنجازات</h3><p>شهادات وخطوات في رحلة التعلم والتطوير.</p><div class="badges">'+certs.map(x=>'<span class="badge">'+esc(x.title)+'</span>').join('')+'</div>';
+if(certs?.length)document.getElementById('certificates-card').innerHTML='<div class="certificate-grid">'+certs.map(x=>'<article class="certificate-item">'+(x.image_url&&(x.image_url.startsWith('https://')||x.image_url.startsWith('http://'))?'<img class="certificate-image" src="'+esc(x.image_url)+'" alt="صورة شهادة '+esc(x.title)+'" loading="lazy">':'')+'<h3>'+esc(x.title)+'</h3>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'</article>').join('')+'</div>';
 const articlesGrid=document.getElementById('articles-grid');
 if(articles?.length){
 articlesGrid.innerHTML=articles.map(a=>{
@@ -302,7 +302,7 @@ return '<article class="card article-card">'+image+'<div class="article-meta">�
   #avatar-open #hero-avatar{animation:none!important;transform:scale(1.25)!important}
 }
 </style>
-</body>
+<style id="certificate-gallery-styles">.certificate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.certificate-item{min-width:0;padding:16px;border:1px solid #d6ad5c55;border-radius:18px;background:linear-gradient(145deg,#17243a,#111c2e);text-align:center}.certificate-item h3{margin:12px 0 6px;color:#f0d79e}.certificate-item p{color:#c9c3b8;line-height:1.8}.certificate-image{display:block;width:100%;height:260px;object-fit:contain;background:#0b1220;border-radius:12px}@media(max-width:600px){.certificate-image{height:220px}}</style></body>
 </html>
 <style>
 /* Final royal navy and gold theme */
