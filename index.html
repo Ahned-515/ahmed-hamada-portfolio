@@ -324,6 +324,106 @@ return '<article class="card article-card">'+image+'<div class="article-meta">�
 .whatsapp-contact img{width:23px;height:23px;display:block}
 .whatsapp-contact:hover{filter:brightness(1.08)}
 </style>
+
+<style id="portfolio-feature-pack">
+.feature-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 20px;padding:14px;border:1px solid #d6ad5c44;border-radius:16px;background:linear-gradient(145deg,#17243a,#111c2e)}
+.feature-tools input,.feature-tools select{min-width:0;flex:1 1 190px;padding:11px 13px;border-radius:11px;border:1px solid #46536a;background:#0b1220;color:#f5f1e8;font:inherit;outline:none}
+.feature-tools input:focus,.feature-tools select:focus{border-color:#e8c77f;box-shadow:0 0 0 3px #d6ad5c20}
+.feature-count{color:#e8c77f;font-size:12px;font-weight:800;white-space:nowrap}
+.quick-search-trigger{margin-inline-start:auto;padding:8px 12px;border:1px solid #d6ad5c66;border-radius:11px;background:#17243a;color:#f0d79e;font:700 12px Cairo,sans-serif;cursor:pointer}
+.quick-search-trigger kbd{margin-inline-start:7px;padding:2px 5px;border:1px solid #6d6045;border-radius:5px;color:#c9c0ad;font:10px monospace}
+.quick-search-layer,.certificate-lightbox{position:fixed;inset:0;z-index:1200;display:none;align-items:flex-start;justify-content:center;padding:9vh 16px 20px;background:#03070fdf;backdrop-filter:blur(9px)}
+.quick-search-layer.open,.certificate-lightbox.open{display:flex}
+.quick-search-panel{width:min(650px,100%);max-height:80vh;overflow:auto;padding:18px;border:1px solid #d6ad5c66;border-radius:20px;background:#111c2e;box-shadow:0 25px 90px #0009}
+.quick-search-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.quick-search-top h3{margin:0;color:#f0d79e}
+.quick-search-close{width:36px;height:36px;border:1px solid #46536a;border-radius:10px;background:#17243a;color:#f5f1e8;font-size:22px;cursor:pointer}
+#quick-search-input{width:100%;padding:14px;border:1px solid #d6ad5c66;border-radius:12px;background:#0b1220;color:#fff;font:inherit;outline:none}
+.quick-search-results{display:grid;gap:8px;margin-top:13px}
+.quick-search-result{display:block;width:100%;padding:12px;text-align:right;border:1px solid #344155;border-radius:12px;background:#17243a;color:#f5f1e8;cursor:pointer}
+.quick-search-result:hover{border-color:#e8c77f;background:#202e43}
+.quick-search-result small{display:block;color:#d6ad5c;margin-top:3px}
+.quick-search-empty{padding:18px;text-align:center;color:#b7b3aa}
+.certificate-lightbox{align-items:center;padding:20px}
+.certificate-lightbox img{display:block;max-width:min(94vw,1050px);max-height:86vh;object-fit:contain;border:2px solid #d6ad5c;border-radius:15px;background:#0b1220;box-shadow:0 20px 80px #000}
+.certificate-lightbox button{position:absolute;top:16px;left:16px;width:44px;height:44px;border:1px solid #d6ad5c;border-radius:50%;background:#17243a;color:#f5f1e8;font-size:28px;cursor:pointer}
+.certificate-image{cursor:zoom-in;transition:transform .2s,border-color .2s}
+.certificate-image:hover{transform:translateY(-3px);outline:2px solid #d6ad5c}
+.share-profile-btn{cursor:pointer}
+@media(max-width:600px){.quick-search-trigger{padding:7px 9px}.quick-search-trigger kbd{display:none}.feature-tools{padding:10px}.feature-tools input,.feature-tools select{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.certificate-image{transition:none}.certificate-image:hover{transform:none}}
+</style>
+<script id="portfolio-feature-pack">
+(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const header=$('header.nav');
+if(!header)return;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const searchLayer=document.createElement('div');
+searchLayer.className='quick-search-layer';searchLayer.id='quick-search-layer';
+searchLayer.innerHTML='<div class="quick-search-panel" role="dialog" aria-modal="true" aria-labelledby="quick-search-title"><div class="quick-search-top"><h3 id="quick-search-title">البحث في الموقع</h3><button class="quick-search-close" type="button" aria-label="إغلاق">×</button></div><input id="quick-search-input" type="search" placeholder="ابحث عن مشروع أو مهارة أو مقال..." autocomplete="off"><div class="quick-search-results" id="quick-search-results" aria-live="polite"><div class="quick-search-empty">اكتب كلمة للبحث داخل الموقع.</div></div></div>';
+document.body.appendChild(searchLayer);
+const trigger=document.createElement('button');trigger.type='button';trigger.className='quick-search-trigger';trigger.innerHTML='بحث سريع <kbd>Ctrl K</kbd>';trigger.setAttribute('aria-label','فتح البحث السريع');header.insertBefore(trigger,$('#menu',header));
+const searchInput=$('#quick-search-input',searchLayer),results=$('#quick-search-results',searchLayer);
+function searchableItems(){return $$('.project,.skill,.article-card,.certificate-item,.timeline-item').map(el=>({el,title:el.querySelector('h3')?.textContent?.trim()||el.querySelector('h2')?.textContent?.trim()||'عنصر من الموقع',type:el.classList.contains('project')?'مشروع':el.classList.contains('skill')?'مهارة':el.classList.contains('article-card')?'مقال':el.classList.contains('certificate-item')?'شهادة':'رحلتي',text:el.textContent||''}));}
+function runSearch(){
+ const q=searchInput.value.trim().toLocaleLowerCase('ar');
+ if(!q){results.innerHTML='<div class="quick-search-empty">اكتب كلمة للبحث داخل الموقع.</div>';return}
+ const found=searchableItems().filter(x=>(x.title+' '+x.text).toLocaleLowerCase('ar').includes(q)).slice(0,12);
+ results.innerHTML=found.length?found.map((x,i)=>'<button type="button" class="quick-search-result" data-result="'+i+'">'+esc(x.title)+'<small>'+esc(x.type)+'</small></button>').join(''):'<div class="quick-search-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>';
+ $$('.quick-search-result',results).forEach((button,i)=>button.addEventListener('click',()=>{const item=found[i];closeSearch();item.el.scrollIntoView({behavior:'smooth',block:'center'});item.el.classList.add('feature-highlight');setTimeout(()=>item.el.classList.remove('feature-highlight'),1300)}));
+}
+function openSearch(){searchLayer.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>searchInput.focus(),30);runSearch()}
+function closeSearch(){searchLayer.classList.remove('open');document.body.style.overflow=''}
+trigger.addEventListener('click',openSearch);$('.quick-search-close',searchLayer).addEventListener('click',closeSearch);
+searchLayer.addEventListener('click',e=>{if(e.target===searchLayer)closeSearch()});
+searchInput.addEventListener('input',runSearch);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Escape'){closeSearch();closeCertificate()}});
+const projectsSection=$('#projects'),projectsGrid=$('#projects-grid');
+if(projectsSection&&projectsGrid){
+ const tools=document.createElement('div');tools.className='feature-tools';tools.innerHTML='<input id="project-search" type="search" placeholder="ابحث في المشاريع..." aria-label="البحث في المشاريع"><select id="project-category" aria-label="تصفية المشاريع حسب التصنيف"><option value="">كل التصنيفات</option></select><span class="feature-count" id="project-count" aria-live="polite"></span>';
+ const head=$('.section-head',projectsSection);if(head)head.after(tools);
+ const input=$('#project-search',tools),select=$('#project-category',tools),count=$('#project-count',tools);
+ function refreshProjects(){
+  const cards=$$('.project',projectsGrid),tags=[...new Set(cards.flatMap(card=>$$('.project-tags span',card).map(t=>t.textContent.trim())).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  const selected=select.value;select.innerHTML='<option value="">كل التصنيفات</option>'+tags.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+  if(tags.includes(selected))select.value=selected;
+  const q=input.value.trim().toLocaleLowerCase('ar');let visible=0;
+  cards.forEach(card=>{const matchesText=(card.textContent||'').toLocaleLowerCase('ar').includes(q);const matchesTag=!select.value||$$('.project-tags span',card).some(t=>t.textContent.trim()===select.value);const show=matchesText&&matchesTag;card.hidden=!show;if(show)visible++});
+  count.textContent=visible+' من '+cards.length+' مشروع';
+ }
+ input.addEventListener('input',refreshProjects);select.addEventListener('change',refreshProjects);
+ new MutationObserver(refreshProjects).observe(projectsGrid,{childList:true,subtree:true});
+ refreshProjects();
+}
+const articlesSection=$('#articles'),articlesGrid=$('#articles-grid');
+if(articlesSection&&articlesGrid){
+ const tools=document.createElement('div');tools.className='feature-tools';tools.innerHTML='<input id="article-search" type="search" placeholder="ابحث في المقالات..." aria-label="البحث في المقالات"><span class="feature-count" id="article-count" aria-live="polite"></span>';
+ const head=$('.section-head',articlesSection);if(head)head.after(tools);
+ const input=$('#article-search',tools),count=$('#article-count',tools);
+ function refreshArticles(){const cards=$$('.article-card',articlesGrid),q=input.value.trim().toLocaleLowerCase('ar');let visible=0;cards.forEach(card=>{const show=(card.textContent||'').toLocaleLowerCase('ar').includes(q);card.hidden=!show;if(show)visible++});count.textContent=visible+' من '+cards.length+' مقال'}
+ input.addEventListener('input',refreshArticles);new MutationObserver(refreshArticles).observe(articlesGrid,{childList:true,subtree:true});refreshArticles();
+}
+const certLayer=document.createElement('div');certLayer.className='certificate-lightbox';certLayer.id='certificate-lightbox';certLayer.innerHTML='<button type="button" aria-label="إغلاق الصورة">×</button><img alt="صورة الشهادة بحجم كبير">';document.body.appendChild(certLayer);
+const certImg=$('img',certLayer);
+function closeCertificate(){certLayer.classList.remove('open');certImg.removeAttribute('src');if(!searchLayer.classList.contains('open'))document.body.style.overflow=''}
+certLayer.addEventListener('click',e=>{if(e.target===certLayer||e.target.tagName==='BUTTON')closeCertificate()});
+document.addEventListener('click',e=>{const img=e.target.closest('.certificate-image');if(!img)return;certImg.src=img.src;certImg.alt=img.alt||'صورة الشهادة';certLayer.classList.add('open');document.body.style.overflow='hidden'});
+function addShareButton(){
+ const actions=$('.hero .actions');if(!actions||$('.share-profile-btn',actions))return;
+ const button=document.createElement('button');button.type='button';button.className='btn ghost share-profile-btn';button.textContent='مشاركة الموقع ↗';
+ button.addEventListener('click',async()=>{
+  const data={title:document.title,text:'تعرف على موقعي الشخصي ومشاريعي التقنية.',url:location.href};
+  try{if(navigator.share){await navigator.share(data)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);button.textContent='تم نسخ الرابط ✓';setTimeout(()=>button.textContent='مشاركة الموقع ↗',1800)}else{window.prompt('انسخ رابط الموقع:',location.href)}}catch(error){if(error.name!=='AbortError')window.prompt('انسخ رابط الموقع:',location.href)}
+ });
+ actions.appendChild(button);
+}
+addShareButton();
+})();
+</script>
+<style id="feature-highlight-style">.feature-highlight{outline:2px solid #e8c77f!important;outline-offset:5px!important;border-radius:18px!important} [hidden]{display:none!important}</style>
+
 </body>
 </html>
 <style>
